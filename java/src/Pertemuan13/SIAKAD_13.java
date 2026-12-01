@@ -5,7 +5,14 @@ import java.util.Scanner;
 public class SIAKAD_13 {
     public static void main(String[] args) {
         Scanner Erik = new Scanner(System.in);
-        int[][] nilai = new int[4][3];
+        
+        System.out.println("Masukkan jumlah mahasiswa: ");
+        int jmlmahasiswa = Erik.nextInt();
+
+        System.out.println("Masukkan jumlah mata kuliah: ");
+        int jmlMatkul = Erik.nextInt();
+
+        int[][] nilai = new int [jmlmahasiswa][jmlMatkul];
 
         for (int i = 0; i < nilai.length; i++) {
             System.out.println("Input nilai mahasiswa ke-" + (i + 1));
@@ -19,7 +26,7 @@ public class SIAKAD_13 {
 
         System.out.println("Nilai rata-rata: " + totalPerSiswa / nilai[i].length);
         }
-        
+
         System.out.println("\n========================================");
         System.out.println("Rata-rata nilai setiap mata kuliah:");
 

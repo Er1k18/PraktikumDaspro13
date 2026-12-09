@@ -3,16 +3,13 @@ package Pertemuan14;
 import java.util.Scanner;
 
 public class Kafe13 {
-    public static void Menu (String namaPelanggan, boolean isMember, int jamKunjung) {
+    public static void Menu (String namaPelanggan, boolean isMember) {
         System.out.println("selamat datang, " + namaPelanggan + "!");
 
         if (isMember) {
             System.out.println("Anda adalah member, dapatkan dapat diskon 10% untuk setiap pembelian!");
         }
-        if (jamKunjung >= 14 && jamKunjung <= 16) {
-            System.out.println("Happy Hour! Diskon 20% untuk semua minuman");
-        }
-
+        
         System.out.println("====== MENU RESTO KAFE ===== ");
         System.out.println("1. Kopi Hitam - Rp. 15,000");
         System.out.println("2. Cappucino  - Rp. 20,000");
@@ -28,16 +25,22 @@ public class Kafe13 {
     }
     public static void main(String[] args) {
         Scanner sc = new Scanner(System.in);
+        Menu("Andi", true);
 
-        System.out.print("Masukkan nama pelanggan: ");
-        String nama = sc.nextLine();
-        System.out.print("Apakah member (y/n)? ");
-        boolean member = sc.nextLine().equalsIgnoreCase("y");
-        System.out.print("Masukkan jam kunjung (0-23): ");
-        int jam = sc.nextInt();
+        System.out.print("\nMasukkan nomor menu yang ingin Anda pesan: ");
+        int pilihanMenu = sc.nextInt();
+        System.out.print("Masukkan jumlah item yang ingin dipesan: ");
+        int banyakItem = sc.nextInt();
 
-        Menu(nama, member, jam);
-        System.out.println("Total menu yang tersedia: " + jumlahMenu());
+        int totalBayar = hitungTotalHargaNoAbsen (pilihanMenu, banyakItem);
+
+        System.out.println("Total harga untuk pesanan Anda: Rp" + totalBayar);
+    }
+    public static int hitungTotalHargaNoAbsen (int pilihanMenu, int banykItem) {
+        int[] hargaItems = {15000, 20000, 22000, 12000, 10000, 18000};
+
+        int hargaTotal = hargaItems[pilihanMenu - 1] * banykItem;
+        return hargaTotal;
     }
     
 }

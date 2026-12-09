@@ -4,28 +4,28 @@ import java.util.Scanner;
 
 public class RekapLaundry13 {
 
-    static void inputData(int[][] data, String[] layanan, String[] hari, Scanner sc) {
+    static void inputData(int[][] data, String[] layanan,int jumlahHari, Scanner sc) {
         for (int i = 0; i < layanan.length; i++) {
-            System.out.println("Input berat cucian layanan " + layanan[i] + " (kg):");
-            for (int j = 0; j < hari.length; j++) {
-                System.out.print("  " + hari[j] + ": ");
+            System.out.println("\nInput berat cucian layanan " + layanan[i] + " (kg):");
+            for (int j = 0; j < jumlahHari; j++) {
+                System.out.print("  Hari ke-" + (j + 1) + ": ");
                 data[i][j] = sc.nextInt();
             }
         }
     }
 
-    static void tampilTabel(int[][] data, String[] layanan, int[] harga, String[] hari) {
+    static void tampilTabel(int[][] data, String[] layanan, int[] harga, int jumlahHari) {
         System.out.println("\n=== REKAP BERAT CUCIAN (KG) ===");
-        System.out.printf("%-15s %-10s", "Layanan", "Harga/kg");
-        for (String h : hari) {
-            System.out.printf("%-8s", h);
+        System.out.printf("%-15s %-12s", "Layanan", "Harga/kg");
+        for (int j = 0; j < jumlahHari; j++) {
+            System.out.printf("%-12s", "Hari ke-" + (j + 1));
         }
         System.out.println();
 
         for (int i = 0; i < layanan.length; i++) {
-            System.out.printf("%-15s Rp%-8d", layanan[i], harga[i]);
-            for (int j = 0; j < hari.length; j++) {
-                System.out.printf("%-8d", data[i][j]);
+            System.out.printf("%-15s Rp%-10d", layanan[i], harga[i]);
+            for (int j = 0; j < jumlahHari; j++) {
+                System.out.printf("%-12d", data[i][j]);
             }
             System.out.println();
         }
@@ -70,7 +70,7 @@ public class RekapLaundry13 {
         return idxHariMax;
     }
 
-    static void hitungPendapatan(int[][] data, String[] layanan, int[] harga) {
+        static void hitungPendapatan(int[][] data, String[] layanan, int[] harga, int jumlahHari) {
         System.out.println("\n=== PENDAPATAN PER LAYANAN ===");
         int totalSemua = 0;
         for (int i = 0; i < layanan.length; i++) {
@@ -79,25 +79,37 @@ public class RekapLaundry13 {
             totalSemua += pendapatan;
             System.out.printf("%-15s: Rp%,d\n", layanan[i], pendapatan);
         }
-        System.out.printf("Total Pendapatan 6 Hari: Rp%,d\n", totalSemua);
+        System.out.printf("Total Pendapatan %d Hari: Rp%,d\n", jumlahHari, totalSemua);
     }
 
     public static void main(String[] args) {
         Scanner Erik = new Scanner(System.in);
 
-        String[] layanan = {"Cuci Kering", "Cuci Setrika", "Setrika Saja", "Express"};
-        int[] harga = {6000, 8000, 5000, 12000};
-        String[] hari = {"Senin", "Selasa", "Rabu", "Kamis", "Jumat", "Sabtu"};
-        int[][] data = new int[layanan.length][hari.length];
+        System.out.print("Masukkan jumlah layanan: ");
+        int jumlahLayanan = Erik.nextInt();
+        System.out.print("Masukkan jumlah hari: ");
+        int jumlahHari = Erik.nextInt();
+        Erik.nextLine();
 
-        inputData(data, layanan, hari, Erik);
-        tampilTabel(data, layanan, harga, hari);
+        String[] layanan = new String[jumlahLayanan];
+        int[] harga = new int[jumlahLayanan];
+        int[][] data = new int[jumlahLayanan][jumlahHari];
+
+        for (int i = 0; i < jumlahLayanan; i++) {
+            System.out.print("\nNama layanan ke-" + (i + 1) + ": ");
+            layanan[i] = Erik.nextLine();
+            System.out.print("Harga per kg (" + layanan[i] + "): ");
+            harga[i] = Erik.nextInt();
+            Erik.nextLine();
+        }
+        inputData(data, layanan, jumlahHari, Erik);
+        tampilTabel(data, layanan, harga, jumlahHari);
         tampilLayananTertinggi(data, layanan);
 
         int idxSibuk = hariTersibuk(data);
-        System.out.println("Hari tersibuk: " + hari[idxSibuk]);
+        System.out.println("Hari tersibuk: Hari ke-" + (idxSibuk + 1));
 
-        hitungPendapatan(data, layanan, harga);
+        hitungPendapatan(data, layanan, harga, jumlahHari);
 
         Erik.close();
     }

@@ -20,22 +20,32 @@ public class Kafe13 {
         System.out.println("============================");
         System.out.println("Silahkan pilih menu yang anda inginkan.");
     }
-    public static int jumlahMenu() {
-        return 6 ;
-    }
     public static void main(String[] args) {
         Scanner sc = new Scanner(System.in);
         Menu("Andi", true);
 
+        int totalKeseluruhan = 0;
+        String lanjut;
+
+
+        do {
         System.out.print("\nMasukkan nomor menu yang ingin Anda pesan: ");
         int pilihanMenu = sc.nextInt();
-        System.out.print("Masukkan jumlah item yang ingin dipesan: ");
-        int banyakItem = sc.nextInt();
 
-        int totalBayar = hitungTotalHargaNoAbsen (pilihanMenu, banyakItem);
+            if (pilihanMenu < 1 || pilihanMenu > 6) {
+                System.out.println("Menu tidak tersedia");
+                } else {
+                    System.out.print("Masukkan jumlah item yang ingin dipesan: ");
+                    int banyakItem = sc.nextInt();
+                    totalKeseluruhan += hitungTotalHargaNoAbsen(pilihanMenu, banyakItem);
+            }
+            System.out.print("Apakah ingin memesan menu lain (y/n)? ");
+            lanjut = sc.next();
+        } while (lanjut.equalsIgnoreCase("y"));
 
-        System.out.println("Total harga untuk pesanan Anda: Rp" + totalBayar);
-    }
+        System.out.println("Total harga untuk pesanan Anda: Rp" + totalKeseluruhan);
+      
+        }
     public static int hitungTotalHargaNoAbsen (int pilihanMenu, int banykItem) {
         int[] hargaItems = {15000, 20000, 22000, 12000, 10000, 18000};
 

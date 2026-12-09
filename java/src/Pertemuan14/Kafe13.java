@@ -22,11 +22,11 @@ public class Kafe13 {
     }
     public static void main(String[] args) {
         Scanner sc = new Scanner(System.in);
-        Menu("Andi", true);
+        boolean isMember = true;
+        Menu("Andi", isMember);
 
         int totalKeseluruhan = 0;
         String lanjut;
-
 
         do {
         System.out.print("\nMasukkan nomor menu yang ingin Anda pesan: ");
@@ -37,20 +37,47 @@ public class Kafe13 {
                 } else {
                     System.out.print("Masukkan jumlah item yang ingin dipesan: ");
                     int banyakItem = sc.nextInt();
-                    totalKeseluruhan += hitungTotalHargaNoAbsen(pilihanMenu, banyakItem);
+                    totalKeseluruhan += hitungTotalHarga13(pilihanMenu, banyakItem);
             }
             System.out.print("Apakah ingin memesan menu lain (y/n)? ");
             lanjut = sc.next();
         } while (lanjut.equalsIgnoreCase("y"));
 
-        System.out.println("Total harga untuk pesanan Anda: Rp" + totalKeseluruhan);
+        System.out.print("Masukkan kode promo: ");
+        String kodePromo = sc.next();
+
+        int besarDiskon = hitungDiskon(totalKeseluruhan, kodePromo, isMember);
+        int totalBayar = totalKeseluruhan - besarDiskon;
+
+        System.out.println("\nTotal harga: Rp " + totalKeseluruhan);
+        System.out.println("Besar diskon: Rp " + besarDiskon);
+        System.out.println("Total yang harus dibayar: Rp " + totalBayar);
       
         }
-    public static int hitungTotalHargaNoAbsen (int pilihanMenu, int banykItem) {
+        // Baru sadar kalau no absen yang dimasud -_- , lupa bu
+    public static int hitungTotalHarga13 (int pilihanMenu, int banykItem) {
         int[] hargaItems = {15000, 20000, 22000, 12000, 10000, 18000};
 
         int hargaTotal = hargaItems[pilihanMenu - 1] * banykItem;
         return hargaTotal;
+    }
+    public static int hitungDiskon(int total, String kodePromo, boolean isMember) {
+        int diskonPromo = 0;
+
+        if (kodePromo.equals("DISKON50")) {
+            diskonPromo = total * 50 / 100;
+        } else if (kodePromo.equals("DISKON30")) {
+            diskonPromo = total * 30 / 100;
+        } else {
+            System.out.println("Kode promo invalid");
+        }
+
+        int diskonMember = 0;
+        if (isMember) {
+            diskonMember = total * 10 / 100;
+        }
+
+        return diskonPromo + diskonMember;
     }
     
 }
